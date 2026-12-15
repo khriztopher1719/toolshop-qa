@@ -10,10 +10,10 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import java.time.Duration;
 
-public class CarritoTest {
+public class CartTest {
 
     @Test
-    void agregarDosUnidadesAlCarrito() {
+    void addTwoUnitsToCart() {
         WebDriver driver = new EdgeDriver();
         try {
             driver.manage().window().maximize();
@@ -23,23 +23,23 @@ public class CarritoTest {
             wait.until(ExpectedConditions.elementToBeClickable
                     (By.xpath("//h5[@data-test='product-name' and normalize-space(.)='Combination Pliers']"))).click();
 
-            WebElement cantidad = wait.until(ExpectedConditions.elementToBeClickable(By.id("quantity-input")));
-            cantidad.clear();
-            cantidad.sendKeys("2");
+            WebElement quantityInput = wait.until(ExpectedConditions.elementToBeClickable(By.id("quantity-input")));
+            quantityInput.clear();
+            quantityInput.sendKeys("2");
 
-            assertEquals("2",cantidad.getDomProperty("value"));
+            assertEquals("2",quantityInput.getDomProperty("value"));
 
             wait.until(ExpectedConditions.elementToBeClickable(By.id("btn-add-to-cart"))).click();
             wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("[data-test='nav-cart']"))).click();
 
-            WebElement nombreProducto = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("[data-test='product-title']")));
-            assertEquals("Combination Pliers",nombreProducto.getText().strip());
+            WebElement productName = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("[data-test='product-title']")));
+            assertEquals("Combination Pliers",productName.getText().strip());
 
-            WebElement cantidadCarrito = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("[data-test='product-quantity']")));
-            assertEquals("2",cantidadCarrito.getDomProperty("value"));
+            WebElement cartQuantityInput = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("[data-test='product-quantity']")));
+            assertEquals("2",cartQuantityInput.getDomProperty("value"));
 
-            WebElement totalCarrito = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("[data-test='cart-total']")));
-            assertEquals("$28.30",totalCarrito.getText());
+            WebElement cartTotal = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("[data-test='cart-total']")));
+            assertEquals("$28.30",cartTotal.getText());
         }
         finally {
             driver.quit();
