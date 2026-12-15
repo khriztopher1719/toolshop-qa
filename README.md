@@ -10,10 +10,16 @@ CART-001 verifies that adding two units of Combination Pliers results in:
 - A cart quantity of 2.
 - A total of \$28.30 at a unit price of \$14.15.
 
+CART-002 verifies that removing the only product from the cart results in:
+
+- The product no longer being visible in the cart.
+- The empty-cart message being displayed.
+
 ## Test Documentation
 
 - [Test cases and execution results](docs/test-cases.md)
-- [Execution evidence](docs/evidence/CART-001-result.png)
+- [CART-001 execution evidence](docs/evidence/CART-001-result.png)
+- [CART-002 execution evidence](docs/evidence/CART-002-result.png)
 
 ## Technology Stack
 
@@ -38,10 +44,10 @@ CART-001 verifies that adding two units of Combination Pliers results in:
 1. Open this repository in IntelliJ IDEA.
 2. Load the Maven dependencies from `pom.xml`.
 3. Open `src/test/java/com/qaautomation/tests/CartTest.java`.
-4. Run `addTwoUnitsToCart()` using the run icon beside the method.
-5. Review the JUnit results: the expected outcome is one passed test.
+4. Run the `CartTest` class using the run icon beside the class declaration.
+5. Review the JUnit results: the expected outcome is two passed tests.
 
-Each execution creates a new Edge session and closes it in a `finally` block.
+Each test creates a new Edge session and closes it in a `finally` block.
 
 ## Application Under Test
 
@@ -52,6 +58,9 @@ This repository contains my test automation, test documentation, and execution e
 
 ## Coverage
 
-The current automated scope covers CART-001: adding two units of Combination Pliers and verifying the product name, cart quantity, and total.
+The current automated scope covers:
+
+- CART-001: Adding two units of Combination Pliers and verifying the product name, cart quantity, and total.
+- CART-002: Removing the only product from the cart and verifying that the product is no longer visible and the empty-cart message appears.
 
 Checkout completion, payment, authentication, and other cart scenarios are outside the current automated scope.
