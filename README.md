@@ -1,0 +1,57 @@
+# Toolshop QA
+
+Functional UI testing of Toolshop using Java, Selenium WebDriver, and JUnit.
+
+## Test Scope
+
+CART-001 verifies that adding two units of Combination Pliers results in:
+
+- The correct product appearing in the cart.
+- A cart quantity of 2.
+- A total of \$28.30 at a unit price of \$14.15.
+
+## Test Documentation
+
+- [Test cases and execution results](docs/test-cases.md)
+- [Execution evidence](docs/evidence/CART-001-result.png)
+
+## Technology Stack
+
+- Java 25
+- Selenium WebDriver 4.55.0
+- JUnit Jupiter 6.1.3
+- Maven for dependency management
+- Microsoft Edge for browser execution
+- Docker for the local Toolshop environment
+
+## Running the Test
+
+### Prerequisites
+
+- JDK 25 and Microsoft Edge installed.
+- IntelliJ IDEA with the project imported as a Maven project.
+- The local Toolshop environment running at http://localhost:4200.
+- Combination Pliers available at a unit price of USD 14.15, with stock for two units.
+
+### Run in IntelliJ IDEA
+
+1. Open this repository in IntelliJ IDEA.
+2. Load the Maven dependencies from `pom.xml`.
+3. Open `src/test/java/com/qaautomation/tests/CartTest.java`.
+4. Run `addTwoUnitsToCart()` using the run icon beside the method.
+5. Review the JUnit results: the expected outcome is one passed test.
+
+Each execution creates a new Edge session and closes it in a `finally` block.
+
+## Application Under Test
+
+Toolshop is developed by the authors of
+[Practice Software Testing](https://github.com/testsmith-io/practice-software-testing).
+
+This repository contains my test automation, test documentation, and execution evidence. The application runs separately in a local Docker environment.
+
+## Coverage
+
+The current automated scope covers CART-001: adding two units of Combination Pliers and verifying the product name, cart quantity, and total.
+
+Checkout completion, payment, authentication, and other cart scenarios are outside the current automated scope.
