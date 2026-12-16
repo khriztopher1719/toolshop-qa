@@ -1,7 +1,6 @@
 package com.qaautomation.tests;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.WebDriver;
@@ -10,8 +9,8 @@ import org.openqa.selenium.edge.EdgeDriver;
 import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.Keys;
 
-import javax.xml.xpath.XPath;
 import java.time.Duration;
 
 public class CartTest {
@@ -78,6 +77,45 @@ public class CartTest {
             assertEquals("The cart is empty. Nothing to display.", emptyCartMessage.getText().strip());
 
         } finally {
+            driver.quit();
+        }
+    }
+
+    @Test
+    void updateCartQuantity() {
+        WebDriver driver = new EdgeDriver();
+        try {
+            driver.manage().window().maximize();
+            driver.get("http://localhost:4200");
+
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+            wait.until(ExpectedConditions.elementToBeClickable(By.xpath("//h5[@data-test='product-name' and normalize-space(.)='Combination Pliers']"))).click();
+
+            WebElement quantityInput = wait.until(ExpectedConditions.elementToBeClickable(By.id("quantity-input")));
+            quantityInput.clear();
+            quantityInput.sendKeys("1");
+
+            wait.until(ExpectedConditions.elementToBeClickable(By.id("btn-add-to-cart"))).click();
+            wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("[data-test='nav-cart']"))).click();
+
+            WebElement quantityInputChange = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("[data-test='product-quantity']")));
+            quantityInputChange.click();
+            quantityInputChange.sendKeys(Keys.chord(Keys.CONTROL, "a"));
+            quantityInputChange.sendKeys("3");
+
+            wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector("[data-test='product-title']"))).click();
+
+            wait.until(ExpectedConditions.textToBe(By.cssSelector("[data-test='cart-total']"), "$42.45"));
+
+            quantityInputChange = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("[data-test='product-quantity']")));
+
+            assertEquals("3", quantityInputChange.getDomProperty("value"));
+
+            WebElement cartTotalChanged = wait.until(ExpectedConditions.visibilityOfElementLocated(By.cssSelector("[data-test='cart-total']")));
+            assertEquals("$42.45", cartTotalChanged.getText());
+
+        }
+        finally {
             driver.quit();
         }
     }

@@ -66,3 +66,37 @@
 ### Evidence
 
 ![CART-002 passed execution](evidence/CART-002-result.png)
+
+## CART-003 — Update the product quantity in the cart
+
+**Objective:** Verify that changing the cart quantity from one to three units updates the quantity and total correctly.
+
+### Preconditions
+
+- The local store is available at http://localhost:4200.
+- The user is signed out and the cart is empty.
+- Combination Pliers is available at a unit price of USD 14.15, with sufficient stock for three units.
+
+### Steps and Expected Results
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | Open the local store. | The product catalog is displayed. |
+| 2 | Select Combination Pliers. | The selected product's detail page opens. |
+| 3 | Set the quantity to 1 and click Add to cart. | One unit is added to the cart. |
+| 4 | Open the cart from the navigation menu. | The cart displays Combination Pliers. |
+| 5 | Replace the cart quantity with 3 and click outside the field. | The quantity change is applied. |
+| 6 | Check the updated quantity and total. | The quantity is 3 and the cart total is USD 42.45. |
+
+### Execution
+
+- **Date:** 2026-12-16.
+- **Environment:** Local Toolshop instance running in Docker, Windows 11, and Microsoft Edge.
+- **Execution type:** Automated with Selenium and JUnit.
+- **Actual result:** After changing the cart quantity from 1 to 3 and clicking outside the field, the cart displayed quantity 3 and a total of USD 42.45.
+- **Status:** Passed.
+- **Automated method:** `CartTest.updateCartQuantity()`.
+
+### Evidence
+
+![CART-003 passed execution](evidence/CART-003-result.png)

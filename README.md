@@ -15,11 +15,17 @@ CART-002 verifies that removing the only product from the cart results in:
 - The product no longer being visible in the cart.
 - The empty-cart message being displayed.
 
+CART-003 verifies that updating the quantity in the cart results in:
+
+- A cart quantity of 3.
+- An updated total of USD 42.45 at a unit price of USD 14.15.
+
 ## Test Documentation
 
 - [Test cases and execution results](docs/test-cases.md)
 - [CART-001 execution evidence](docs/evidence/CART-001-result.png)
 - [CART-002 execution evidence](docs/evidence/CART-002-result.png)
+- [CART-003 execution evidence](docs/evidence/CART-003-result.png)
 
 ## Technology Stack
 
@@ -45,7 +51,7 @@ CART-002 verifies that removing the only product from the cart results in:
 2. Load the Maven dependencies from `pom.xml`.
 3. Open `src/test/java/com/qaautomation/tests/CartTest.java`.
 4. Run the `CartTest` class using the run icon beside the class declaration.
-5. Review the JUnit results: the expected outcome is two passed tests.
+5. Review the JUnit results: the expected outcome is three passed tests.
 
 Each test creates a new Edge session and closes it in a `finally` block.
 
@@ -61,6 +67,13 @@ This repository contains my test automation, test documentation, and execution e
 The current automated scope covers:
 
 - CART-001: Adding two units of Combination Pliers and verifying the product name, cart quantity, and total.
-- CART-002: Removing the only product from the cart and verifying that the product is no longer visible and the empty-cart message appears.
+- CART-002: Removing the only product from the cart and verifying that the product is no longer visible and the empty-cart message appears. 
+- CART-003: Updating the cart quantity from one to three units and verifying the updated quantity and total.
 
 Checkout completion, payment, authentication, and other cart scenarios are outside the current automated scope.
+
+## Test Environment
+
+The local Toolshop application runs in Docker. Automated UI tests run from IntelliJ IDEA using Microsoft Edge.
+
+![Local Toolshop Docker environment](docs/evidence/test-environment-docker.png)
