@@ -98,3 +98,53 @@ The public Swagger documentation was used as a reference. The Postman test was e
 
 - [Browser product-detail request](evidence/API-002-network.png)
 - [Swagger product-detail reference](evidence/API-002-swagger.png)
+
+## API-003 — Retrieve a nonexistent product
+
+**Objective:** Verify that requesting a nonexistent product returns HTTP 404 and the documented not-found message.
+
+### Preconditions
+
+- The local Toolshop API is running at http://localhost:8091.
+- The Toolshop API Tests collection is imported into Postman.
+- No product exists with ID `00000000000000000000000000`, as verified by a database query.
+
+### Request
+
+- **Method:** GET
+- **URL:** http://localhost:8091/products/00000000000000000000000000
+- **Authentication:** None.
+- **Path parameter:** `productId` = `00000000000000000000000000`.
+- **Query parameters:** None.
+- **Request body:** None.
+
+### Database Precondition Check
+
+The following SQL query was executed against the local `toolshop` database:
+
+```sql
+SELECT COUNT(*) AS matching_products
+FROM products
+WHERE id = '00000000000000000000000000';
+```
+
+**Result:** `matching_products = 0`, confirming that the product ID does not exist in the database.
+
+![API-003 database precondition check](evidence/API-003-database-check.png)
+
+### Expected Results
+
+- The response status is HTTP 404.
+- The response body contains the message `Requested item not found`.
+
+### Execution
+
+- **Date:** 2026-12-18.
+- **Environment:** Local Toolshop API and MariaDB running in Docker, Windows 11, and Postman desktop.
+- **Execution type:** HTTP request with automated JavaScript assertions in Postman, supported by a manual SQL precondition check.
+- **Actual result:** The database query returned zero matching products. The API returned HTTP 404 and the message `Requested item not found`.
+- **Status:** Passed — 2 of 2 Postman tests passed.
+
+### Evidence
+
+![API-003 passed execution](evidence/API-003-result.png)

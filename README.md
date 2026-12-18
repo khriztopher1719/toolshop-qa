@@ -32,6 +32,13 @@ API-002 verifies that retrieving an existing product by ID returns:
 - The expected product ID and name.
 - The expected numeric price.
 
+API-003 verifies that requesting a nonexistent product returns:
+
+- HTTP status 404.
+- The expected not-found message.
+
+A manual SQL query confirms that the product ID does not exist in the local database.
+
 
 ## Test Documentation
 
@@ -42,6 +49,8 @@ API-002 verifies that retrieving an existing product by ID returns:
 - [API test cases and execution results](docs/api-test-cases.md)
 - [API-001 execution evidence](docs/evidence/API-001-result.png)
 - [API-002 execution evidence](docs/evidence/API-002-result.png)
+- [API-003 execution evidence](docs/evidence/API-003-result.png)
+- [API-003 database precondition check](docs/evidence/API-003-database-check.png)
 
 ## Technology Stack
 
@@ -89,6 +98,7 @@ The current automated scope covers:
 - CART-003: Updating the cart quantity from one to three units and verifying the updated quantity and total.
 - API-001: Retrieving the first product catalog page and verifying HTTP 200, a non-empty product list, and basic product field types.
 - API-002: Retrieving an existing product by ID and verifying HTTP 200, product ID, name, and price.
+- API-003: Requesting a nonexistent product and verifying HTTP 404 and the not-found message, with its precondition confirmed by a manual SQL query.
 
 Checkout completion, payment, authentication, and other cart scenarios are outside the current automated scope.
 
@@ -105,7 +115,11 @@ The local Toolshop application runs in Docker. Automated UI tests run from Intel
 3. Open Postman and select Import.
 4. Import `postman/toolshop-api-tests.postman_collection.json`.
 5. Open the Toolshop API Tests collection.
-6. Send API-001 - Get products and API-002 - Get product by ID individually.
-7. Open Test Results for each request. The expected outcome is three passed tests per request.
+6. Send API-001, API-002, and API-003 individually.
+7. Open Test Results for each request. Expected results:
+    - API-001: Three passed tests; HTTP 200.
+    - API-002: Three passed tests; HTTP 200.
+    - API-003: Two passed tests; HTTP 404.
 
 API-002 requires the product ID used in its URL and assertions to exist in the local database.
+API-003 requires ID `00000000000000000000000000` to be absent from the local database. The SQL query and its recorded result are included in the API test documentation.

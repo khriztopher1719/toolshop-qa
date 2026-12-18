@@ -2,7 +2,7 @@
   "info": {
     "_postman_id": "5ba699a2-4d71-4133-820a-171a11446015",
     "name": "Toolshop API Tests",
-    "description": "API tests for the local Toolshop application. Includes product catalog retrieval and response validation using Postman scripts.",
+    "description": "API tests for the local Toolshop application, covering product catalog retrieval, product lookup by ID, and handling of a nonexistent product. Includes automated response assertions in Postman.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "_exporter_id": "60922593",
     "_collection_link": "https://go.postman.co/collection/60922593-5ba699a2-4d71-4133-820a-171a11446015?source=collection_link"
@@ -107,6 +107,46 @@
           ]
         },
         "description": "Retrieves Combination Pliers by its known product ID from the local Toolshop API.\n\nValidates HTTP 200, the expected product ID, the name Combination Pliers, and a numeric price of 14.15.\n\nRequires the referenced product to exist in the local database."
+      },
+      "response": []
+    },
+    {
+      "name": "API-003 - Get nonexistent product",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 404\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "",
+              "pm.test(\"Response contains the expected not-found message\", function (){",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.message).to.eql(\"Requested item not found\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8091/products/00000000000000000000000000",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8091",
+          "path": [
+            "products",
+            "00000000000000000000000000"
+          ]
+        },
+        "description": "Requests a product ID confirmed absent from the local database.\n\nValidates HTTP 404 and the message \"Requested item not found\".\n\nA manual SQL query against the products table confirmed zero matching records for ID 00000000000000000000000000."
       },
       "response": []
     }
