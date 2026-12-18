@@ -20,12 +20,20 @@ CART-003 verifies that updating the quantity in the cart results in:
 - A cart quantity of 3.
 - An updated total of USD 42.45 at a unit price of USD 14.15.
 
+API-001 verifies that retrieving the product catalog returns:
+
+- HTTP status 200.
+- A non-empty product list.
+- A non-empty string ID and name, and a numeric price for each returned product.
+
 ## Test Documentation
 
 - [Test cases and execution results](docs/test-cases.md)
 - [CART-001 execution evidence](docs/evidence/CART-001-result.png)
 - [CART-002 execution evidence](docs/evidence/CART-002-result.png)
 - [CART-003 execution evidence](docs/evidence/CART-003-result.png)
+- [API test cases and execution results](docs/api-test-cases.md)
+- [API-001 execution evidence](docs/evidence/API-001-result.png)
 
 ## Technology Stack
 
@@ -35,6 +43,8 @@ CART-003 verifies that updating the quantity in the cart results in:
 - Maven for dependency management
 - Microsoft Edge for browser execution
 - Docker for the local Toolshop environment
+- Postman for API testing
+- JavaScript for Postman assertions
 
 ## Running the Test
 
@@ -69,6 +79,7 @@ The current automated scope covers:
 - CART-001: Adding two units of Combination Pliers and verifying the product name, cart quantity, and total.
 - CART-002: Removing the only product from the cart and verifying that the product is no longer visible and the empty-cart message appears. 
 - CART-003: Updating the cart quantity from one to three units and verifying the updated quantity and total.
+- API-001: Retrieving the first product catalog page and verifying HTTP 200, a non-empty product list, and basic product field types.
 
 Checkout completion, payment, authentication, and other cart scenarios are outside the current automated scope.
 
@@ -77,3 +88,13 @@ Checkout completion, payment, authentication, and other cart scenarios are outsi
 The local Toolshop application runs in Docker. Automated UI tests run from IntelliJ IDEA using Microsoft Edge.
 
 ![Local Toolshop Docker environment](docs/evidence/test-environment-docker.png)
+
+## Running the API Tests
+
+1. Start the local Toolshop environment in Docker.
+2. Confirm that http://localhost:8091/products returns a product response.
+3. Open Postman and select Import.
+4. Import `postman/toolshop-api-tests.postman_collection.json`.
+5. Open the Toolshop API Tests collection.
+6. Select API-001 - Get products and click Send.
+7. Open Test Results. The expected outcome is three passed tests.

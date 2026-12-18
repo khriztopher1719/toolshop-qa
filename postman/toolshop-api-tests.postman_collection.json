@@ -1,0 +1,66 @@
+{
+  "info": {
+    "_postman_id": "5ba699a2-4d71-4133-820a-171a11446015",
+    "name": "Toolshop API Tests",
+    "description": "API tests for the local Toolshop application. Includes product catalog retrieval and response validation using Postman scripts.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "60922593",
+    "_collection_link": "https://go.postman.co/collection/60922593-5ba699a2-4d71-4133-820a-171a11446015?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "API-001 - Get products",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response contains a non-empty product list\", function () {",
+              "    const response = pm.response.json();",
+              "",
+              "    pm.expect(response.data).to.be.an(\"array\");",
+              "    pm.expect(response.data).to.not.be.empty;",
+              "",
+              "});",
+              "",
+              "pm.test(\"Each product has an ID, name, and numeric price\", function(){",
+              "",
+              "    const response = pm.response.json();",
+              "",
+              "response.data.forEach(function (product){",
+              "",
+              "    pm.expect(product.id).to.be.a(\"string\").and.not.be.empty;",
+              "    pm.expect(product.name).to.be.a(\"string\").and.not.be.empty;",
+              "    pm.expect(product.price).to.be.a(\"number\");",
+              "});",
+              "",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8091/products",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8091",
+          "path": [
+            "products"
+          ]
+        },
+        "description": "Retrieves the first page of the product catalog from the local Toolshop API.\n\nValidates:\n\n- HTTP status code 200.\n    \n- A non-empty product array.\n    \n- A non-empty string ID and name, and a numeric price for each returned product.\n    \n\nRequires the local Toolshop API to be running at [http://localhost:8091](http://localhost:8091)."
+      },
+      "response": []
+    }
+  ]
+}
