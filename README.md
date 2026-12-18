@@ -26,6 +26,13 @@ API-001 verifies that retrieving the product catalog returns:
 - A non-empty product list.
 - A non-empty string ID and name, and a numeric price for each returned product.
 
+API-002 verifies that retrieving an existing product by ID returns:
+
+- HTTP status 200.
+- The expected product ID and name.
+- The expected numeric price.
+
+
 ## Test Documentation
 
 - [Test cases and execution results](docs/test-cases.md)
@@ -34,6 +41,7 @@ API-001 verifies that retrieving the product catalog returns:
 - [CART-003 execution evidence](docs/evidence/CART-003-result.png)
 - [API test cases and execution results](docs/api-test-cases.md)
 - [API-001 execution evidence](docs/evidence/API-001-result.png)
+- [API-002 execution evidence](docs/evidence/API-002-result.png)
 
 ## Technology Stack
 
@@ -80,6 +88,7 @@ The current automated scope covers:
 - CART-002: Removing the only product from the cart and verifying that the product is no longer visible and the empty-cart message appears. 
 - CART-003: Updating the cart quantity from one to three units and verifying the updated quantity and total.
 - API-001: Retrieving the first product catalog page and verifying HTTP 200, a non-empty product list, and basic product field types.
+- API-002: Retrieving an existing product by ID and verifying HTTP 200, product ID, name, and price.
 
 Checkout completion, payment, authentication, and other cart scenarios are outside the current automated scope.
 
@@ -96,5 +105,7 @@ The local Toolshop application runs in Docker. Automated UI tests run from Intel
 3. Open Postman and select Import.
 4. Import `postman/toolshop-api-tests.postman_collection.json`.
 5. Open the Toolshop API Tests collection.
-6. Select API-001 - Get products and click Send.
-7. Open Test Results. The expected outcome is three passed tests.
+6. Send API-001 - Get products and API-002 - Get product by ID individually.
+7. Open Test Results for each request. The expected outcome is three passed tests per request.
+
+API-002 requires the product ID used in its URL and assertions to exist in the local database.

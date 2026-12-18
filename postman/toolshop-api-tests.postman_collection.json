@@ -61,6 +61,54 @@
         "description": "Retrieves the first page of the product catalog from the local Toolshop API.\n\nValidates:\n\n- HTTP status code 200.\n    \n- A non-empty product array.\n    \n- A non-empty string ID and name, and a numeric price for each returned product.\n    \n\nRequires the local Toolshop API to be running at [http://localhost:8091](http://localhost:8091)."
       },
       "response": []
+    },
+    {
+      "name": "API-002 - Get product by ID",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Product ID matches the requested product\", function(){",
+              "    const product = pm.response.json();",
+              "",
+              "    pm.expect(product.id).to.equal(\"01M98PNXJ4K799F4NDA8BWRK7G\");",
+              "});",
+              "",
+              "pm.test(\"Product name and price match the expected values\", function (){",
+              "    const product = pm.response.json();",
+              "",
+              "    pm.expect(product.name).to.equal(\"Combination Pliers\");",
+              "    pm.expect(product.price).to.equal(14.15);",
+              "",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8091/products/01M98PNXJ4K799F4NDA8BWRK7G",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "8091",
+          "path": [
+            "products",
+            "01M98PNXJ4K799F4NDA8BWRK7G"
+          ]
+        },
+        "description": "Retrieves Combination Pliers by its known product ID from the local Toolshop API.\n\nValidates HTTP 200, the expected product ID, the name Combination Pliers, and a numeric price of 14.15.\n\nRequires the referenced product to exist in the local database."
+      },
+      "response": []
     }
   ]
 }
