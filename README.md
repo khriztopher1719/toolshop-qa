@@ -41,6 +41,8 @@ A manual SQL query confirms that the product ID does not exist in the local data
 
 SQL-001 verifies that Combination Pliers exists in the database with a price of USD 14.15 and displays its recorded stock.
 
+SQL-002 retrieves products priced between USD 10 and USD 15 and manually verifies that the returned prices are within range and sorted in ascending order.
+
 ## Test Documentation
 
 - [Test cases and execution results](docs/test-cases.md)
@@ -55,6 +57,8 @@ SQL-001 verifies that Combination Pliers exists in the database with a price of 
 - [SQL test cases and execution results](docs/sql-test-cases.md)
 - [SQL-001 execution evidence](docs/evidence/SQL-001-result.png)
 - [SQL-001 reusable query](sql/SQL-001-find-product.sql)
+- [SQL-002 execution evidence](docs/evidence/SQL-002-result.png)
+- [SQL-002 reusable query](sql/SQL-002-filter-products-by-price.sql)
 
 ## Technology Stack
 
@@ -106,6 +110,7 @@ The current automated scope covers:
 - API-002: Retrieving an existing product by ID and verifying HTTP 200, product ID, name, and price.
 - API-003: Requesting a nonexistent product and verifying HTTP 404 and the not-found message, with its precondition confirmed by a manual SQL query.
 - SQL-001: Finding Combination Pliers in the database, manually verifying its price, and inspecting its recorded stock.
+- SQL-002: Filtering products by price range and manually verifying the returned price range and ascending price order. Dataset-specific validation limits are documented in the SQL test case.
 
 Checkout completion, payment, authentication, and other cart scenarios are outside the current automated scope.
 
@@ -142,8 +147,9 @@ docker compose -f docker-compose.prod.yml exec mariadb mysql -u root -p toolshop
 ```
 
 4. Enter the database password configured in the local environment.
-5. Open `sql/SQL-001-find-product.sql` from this test repository.
-6. Copy its query into the MariaDB client and execute it.
-7. Compare the returned row with the expected results in `docs/sql-test-cases.md`.
-
+5. Open the SQL file for the check you want to execute:
+   - SQL-001: `sql/SQL-001-find-product.sql`
+   - SQL-002: `sql/SQL-002-filter-products-by-price.sql`
+6. Copy the selected query into the MariaDB client and execute it.
+7. Compare the returned results with the expected results and validation limits in `docs/sql-test-cases.md`.
 These SQL checks are executed and evaluated manually. Recorded stock values may change between executions.
