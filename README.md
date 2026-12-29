@@ -39,6 +39,7 @@ API-003 verifies that requesting a nonexistent product returns:
 
 A manual SQL query confirms that the product ID does not exist in the local database.
 
+SQL-001 verifies that Combination Pliers exists in the database with a price of USD 14.15 and displays its recorded stock.
 
 ## Test Documentation
 
@@ -51,6 +52,9 @@ A manual SQL query confirms that the product ID does not exist in the local data
 - [API-002 execution evidence](docs/evidence/API-002-result.png)
 - [API-003 execution evidence](docs/evidence/API-003-result.png)
 - [API-003 database precondition check](docs/evidence/API-003-database-check.png)
+- [SQL test cases and execution results](docs/sql-test-cases.md)
+- [SQL-001 execution evidence](docs/evidence/SQL-001-result.png)
+- [SQL-001 reusable query](sql/SQL-001-find-product.sql)
 
 ## Technology Stack
 
@@ -62,6 +66,8 @@ A manual SQL query confirms that the product ID does not exist in the local data
 - Docker for the local Toolshop environment
 - Postman for API testing
 - JavaScript for Postman assertions
+- MariaDB for the local application database
+- SQL for manual database verification
 
 ## Running the Test
 
@@ -99,6 +105,7 @@ The current automated scope covers:
 - API-001: Retrieving the first product catalog page and verifying HTTP 200, a non-empty product list, and basic product field types.
 - API-002: Retrieving an existing product by ID and verifying HTTP 200, product ID, name, and price.
 - API-003: Requesting a nonexistent product and verifying HTTP 404 and the not-found message, with its precondition confirmed by a manual SQL query.
+- SQL-001: Finding Combination Pliers in the database, manually verifying its price, and inspecting its recorded stock.
 
 Checkout completion, payment, authentication, and other cart scenarios are outside the current automated scope.
 
@@ -123,3 +130,20 @@ The local Toolshop application runs in Docker. Automated UI tests run from Intel
 
 API-002 requires the product ID used in its URL and assertions to exist in the local database.
 API-003 requires ID `00000000000000000000000000` to be absent from the local database. The SQL query and its recorded result are included in the API test documentation.
+
+## Running the SQL Checks
+
+1. Start the local Toolshop environment in Docker.
+2. Open a terminal in the separate Toolshop application directory containing `docker-compose.prod.yml`.
+3. Connect to the database:
+
+```powershell
+docker compose -f docker-compose.prod.yml exec mariadb mysql -u root -p toolshop
+```
+
+4. Enter the database password configured in the local environment.
+5. Open `sql/SQL-001-find-product.sql` from this test repository.
+6. Copy its query into the MariaDB client and execute it.
+7. Compare the returned row with the expected results in `docs/sql-test-cases.md`.
+
+These SQL checks are executed and evaluated manually. Recorded stock values may change between executions.
