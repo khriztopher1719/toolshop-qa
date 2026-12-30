@@ -10,14 +10,26 @@ import org.openqa.selenium.By;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.Keys;
+import org.openqa.selenium.edge.EdgeOptions;
 
 import java.time.Duration;
 
 public class CartTest {
 
+    private WebDriver createDriver() {
+        EdgeOptions options = new EdgeOptions();
+
+        if (Boolean.getBoolean("headless")) {
+            options.addArguments("--headless=new");
+            options.addArguments("--window-size=1920,1080");
+        }
+
+        return new EdgeDriver(options);
+    }
+
     @Test
     void addTwoUnitsToCart() {
-        WebDriver driver = new EdgeDriver();
+        WebDriver driver = createDriver();
         try {
             driver.manage().window().maximize();
             driver.get("http://localhost:4200");
@@ -50,8 +62,7 @@ public class CartTest {
 
     @Test
     void removeOnlyProductFromCart() {
-        WebDriver driver = new EdgeDriver();
-
+        WebDriver driver = createDriver();
         try {
             driver.manage().window().maximize();
             driver.get("http://localhost:4200");
@@ -83,7 +94,7 @@ public class CartTest {
 
     @Test
     void updateCartQuantity() {
-        WebDriver driver = new EdgeDriver();
+        WebDriver driver = createDriver();
         try {
             driver.manage().window().maximize();
             driver.get("http://localhost:4200");
