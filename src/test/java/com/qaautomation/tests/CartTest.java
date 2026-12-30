@@ -11,6 +11,7 @@ import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.edge.EdgeOptions;
+import org.openqa.selenium.edge.EdgeDriverService;
 
 import java.time.Duration;
 
@@ -24,7 +25,12 @@ public class CartTest {
             options.addArguments("--window-size=1920,1080");
         }
 
-        return new EdgeDriver(options);
+        EdgeDriverService service = new EdgeDriverService.Builder()
+                .withVerbose(true)
+                .withLogOutput(System.out)
+                .build();
+
+        return new EdgeDriver(service, options);
     }
 
     @Test
