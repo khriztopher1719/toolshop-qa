@@ -12,6 +12,7 @@ import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.Keys;
 import org.openqa.selenium.edge.EdgeOptions;
 import org.openqa.selenium.edge.EdgeDriverService;
+import org.openqa.selenium.Dimension;
 
 import java.time.Duration;
 
@@ -26,7 +27,7 @@ public class CartTest {
         }
 
         EdgeDriverService service = new EdgeDriverService.Builder()
-                .withVerbose(true)
+                .withVerbose(false)
                 .withLogOutput(System.out)
                 .build();
 
@@ -37,7 +38,7 @@ public class CartTest {
     void addTwoUnitsToCart() {
         WebDriver driver = createDriver();
         try {
-            driver.manage().window().maximize();
+            driver.manage().window().setSize(new Dimension(1920, 1080));
             driver.get("http://localhost:4200");
 
             WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
@@ -70,7 +71,7 @@ public class CartTest {
     void removeOnlyProductFromCart() {
         WebDriver driver = createDriver();
         try {
-            driver.manage().window().maximize();
+            driver.manage().window().setSize(new Dimension(1920, 1080));
             driver.get("http://localhost:4200");
 
             WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
@@ -102,7 +103,7 @@ public class CartTest {
     void updateCartQuantity() {
         WebDriver driver = createDriver();
         try {
-            driver.manage().window().maximize();
+            driver.manage().window().setSize(new Dimension(1920, 1080));
             driver.get("http://localhost:4200");
 
             WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
