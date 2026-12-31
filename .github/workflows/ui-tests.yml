@@ -37,6 +37,12 @@ jobs:
         with:
           edge-version: stable
 
+      - name: Configure Edge sandbox permissions
+        run: |
+          sudo chown root:root /opt/microsoft/msedge/msedge-sandbox
+          sudo chmod 4755 /opt/microsoft/msedge/msedge-sandbox
+          stat -c '%U %G %a %n' /opt/microsoft/msedge/msedge-sandbox
+
       - name: Enable ARM64 container support
         uses: docker/setup-qemu-action@v4
         with:
