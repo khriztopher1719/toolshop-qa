@@ -70,13 +70,14 @@ SQL-003 uses INNER JOIN to retrieve the brand and category assigned to Combinati
 - Java 25
 - Selenium WebDriver 4.55.0
 - JUnit Jupiter 6.1.3
-- Maven for dependency management
+- Maven for dependency management and test execution with Surefire
 - Microsoft Edge for browser execution
 - Docker for the local Toolshop environment
 - Postman for API testing
 - JavaScript for Postman assertions
 - MariaDB for the local application database
 - SQL for manual database verification
+- GitHub Actions for continuous integration
 
 ## Running the Test
 
@@ -121,8 +122,7 @@ The current automated scope covers:
 Checkout completion, payment, authentication, and other cart scenarios are outside the current automated scope.
 
 ## Test Environment
-
-The local Toolshop application runs in Docker. Automated UI tests run from IntelliJ IDEA using Microsoft Edge.
+Toolshop runs in Docker. Automated UI tests run locally using Microsoft Edge and in GitHub Actions using headless Edge on Ubuntu. The CI workflow creates a temporary application environment and loads test data before executing the tests.
 
 ![Local Toolshop Docker environment](docs/evidence/test-environment-docker.png)
 
@@ -161,3 +161,44 @@ docker compose -f docker-compose.prod.yml exec mariadb mysql -u root -p toolshop
 7. Compare the returned results with the expected results and validation limits in `docs/sql-test-cases.md`.
 These SQL checks are executed and evaluated manually. Recorded stock values may change between executions.
 8. For SQL-003, also open the Combination Pliers product page and manually compare its displayed brand and category with the query result.
+
+## Continuous Integration
+
+The GitHub Actions workflow executes the three Selenium/JUnit shopping cart tests using Maven and Microsoft Edge in headless mode.
+
+### Workflow
+
+1. Check out the repository.
+2. Set up Java 25, Microsoft Edge, and container architecture support.
+3. Configure Edge sandbox permissions.
+4. Start Toolshop using Docker Compose.
+5. Create the database tables and load test data.
+6. Wait for the API and website to respond.
+7. Execute the automated UI tests.
+8. Upload Surefire reports and clean up the temporary environment.
+
+The workflow runs on pushes and pull requests targeting `main`. It can also be started manually from the GitHub Actions tab.
+
+UI tests use a fixed browser window size of 1920 × 1080 for consistent desktop navigation.
+
+### Verified Execution
+
+The GitHub Actions execution completed successfully:
+
+```text
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0
+BUILD SUCCESS
+```
+
+All three shopping cart tests passed: adding two units, removing the only product, and updating the cart quantity.
+
+The CI workflow runs the UI tests. Postman API tests and manual SQL checks are documented separately.
+
+### Configuration and Evidence
+
+- [GitHub Actions workflow](.github/workflows/ui-tests.yml)
+- [CI Docker Compose configuration](ci/docker-compose.ci.yml)
+- [Local Maven execution evidence](docs/evidence/CI-001-local-maven-result.png)
+- [Successful GitHub Actions run](https://github.com/khriztopher1719/toolshop-qa/actions/runs/52869052665)
+
+![Successful GitHub Actions test results](docs/evidence/CI-001-github-actions-result.png)
